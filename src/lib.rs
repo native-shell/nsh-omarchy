@@ -39,6 +39,8 @@ pub use fields::*;
 pub use navigation::*;
 pub use overlays::*;
 pub use types::*;
+// The prelude glob below also brings NSH's own `list`; this one wins.
+pub use data::list;
 pub use components::button::{ButtonVariant, ControlSize};
 pub use components::icon::IconName;
 pub use system_theme::{ThemeLoadError, follow_system, stop_following};

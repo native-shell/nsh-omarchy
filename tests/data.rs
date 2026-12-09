@@ -357,7 +357,8 @@ fn resizable_panels_report_their_sizes_after_a_drag() -> Result<(), String> {
         Point::new(px(50.0), px(0.0)),
         DragOptions::default(),
     )?;
-    app.wait_for("text:sizes:250 350")?;
+    // The second panel takes the rest less the 1 px divider (NSH 0.9 layout).
+    app.wait_for("text:sizes:250 349")?;
     Ok(())
 }
 
