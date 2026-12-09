@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://huacnlee.github.io/nsh-omarchy/',
+  site: process.env.SITE_URL || 'https://native-shell.github.io/nsh-omarchy/',
   base: process.env.BASE_PATH || '/',
   devToolbar: { enabled: false },
   integrations: [react()],

@@ -30,7 +30,7 @@ PLAYWRIGHT_PRODUCTION=1 bun run test   # against the production build at /nsh-om
 ```
 
 `dist/` is a static site with no backend: copy it to any static host. `SITE_URL` and `BASE_PATH` set its public URL
-(by default `https://huacnlee.github.io/nsh-omarchy/`, at `/` locally).
+(by default `https://native-shell.github.io/nsh-omarchy/`, at `/` locally).
 
 ## Design
 
