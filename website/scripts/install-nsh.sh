@@ -3,7 +3,7 @@
 # build (the gallery is published with `nsh package --target web`). Prints the
 # directory that holds `nsh`; in GitHub Actions it is also added to PATH.
 #
-#   NSH_REV     the commit to build (default below: v0.9.0)
+#   NSH_REV     the commit to build (default below: v0.9.0; website.yml sets it too)
 #   NSH_REPO    the repository (default: longbridge/nsh)
 #   NSH_SOURCE  where the checkout lives (default: ~/.nsh-source)
 set -euo pipefail
