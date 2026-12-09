@@ -2,8 +2,8 @@ name: Website
 
 # Builds the website with the live TSX gallery and deploys pushes to main to
 # GitHub Pages (https://native-shell.github.io/nsh-omarchy/). The gallery is
-# published with the `nsh` CLI built from NSH's source at NSH_REV
-# (website/scripts/install-nsh.sh): nshm support is not in a release yet.
+# published with the stable `nsh` release at NSH_VERSION
+# (website/scripts/install-nsh.sh).
 
 on:
   push:
@@ -28,8 +28,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  NSH_REV: 1b92fd78d851b640b3945b7f1cb18d6d0b8262b1
-  NSH_SOURCE: ${{ github.workspace }}/../nsh-source
+  NSH_VERSION: v0.9.0
   CARGO_TARGET_DIR: ${{ github.workspace }}/../target
   CARGO_INCREMENTAL: "0"
   CARGO_PROFILE_DEV_DEBUG: "0"
@@ -57,11 +56,10 @@ jobs:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-            ${{ env.NSH_SOURCE }}
             ${{ env.CARGO_TARGET_DIR }}
-          key: website-${{ runner.os }}-nsh-${{ env.NSH_REV }}-${{ hashFiles('Cargo.toml', 'src/**') }}
-          restore-keys: website-${{ runner.os }}-nsh-${{ env.NSH_REV }}-
-      - name: Build nsh from source
+          key: website-${{ runner.os }}-nsh-${{ env.NSH_VERSION }}-${{ hashFiles('Cargo.toml', 'src/**') }}
+          restore-keys: website-${{ runner.os }}-nsh-${{ env.NSH_VERSION }}-
+      - name: Install nsh
         run: bash scripts/install-nsh.sh
       - name: Publish the gallery for the web
         run: bun run gallery

@@ -29,8 +29,8 @@ const SCROLLBAR_INSET: f32 = 1.0;
 pub fn list<R: IntoElement>(
     count: impl IntoReactive<usize>,
     row: impl Fn(Position) -> R + 'static,
-) -> VirtualList {
-    virtual_list(count, row)
+) -> List {
+    nsh_core::element::list(count, row)
         .estimated_item_size(px(tokens::CONTROL_MD))
         .scrollbar(false)
         .bg(move || tokens::background())

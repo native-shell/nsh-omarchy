@@ -70,7 +70,7 @@ pub fn data_table<C, R>(
 pub fn list<R: IntoElement>(
     count: impl IntoReactive<usize>,
     row: impl Fn(Position) -> R + 'static,
-) -> VirtualList {
+) -> List {
     crate::components::list::list(count, row)
 }
 
