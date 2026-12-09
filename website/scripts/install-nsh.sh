@@ -3,11 +3,11 @@
 # build (the gallery is published with `nsh package --target web`). Prints the
 # directory that holds `nsh`; in GitHub Actions it is also added to PATH.
 #
-#   NSH_REV     the commit to build (default below: the first with nshm)
+#   NSH_REV     the commit to build (default below: v0.9.0)
 #   NSH_REPO    the repository (default: longbridge/nsh)
 #   NSH_SOURCE  where the checkout lives (default: ~/.nsh-source)
 set -euo pipefail
-rev="${NSH_REV:-1b92fd78d851b640b3945b7f1cb18d6d0b8262b1}"
+rev="${NSH_REV:-24aaed6cad66d4456cbaae5145694dd9c1aafae0}"
 repo="${NSH_REPO:-https://github.com/longbridge/nsh.git}"
 source="${NSH_SOURCE:-$HOME/.nsh-source}"
 
