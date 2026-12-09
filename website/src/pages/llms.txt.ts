@@ -2,7 +2,7 @@ import type { APIContext } from 'astro';
 import { publicUrl } from '../lib/urls';
 
 export function GET({ site }: APIContext) {
-  const repo = 'https://github.com/huacnlee/nsh-omarchy/blob/main';
+  const repo = 'https://github.com/native-shell/nsh-omarchy/blob/main';
   return new Response(`# NSH Omarchy
 
 > Omarchy-styled components for Native Shell (NSH) apps, in Rust and TSX: one nshm crate, nsh-omarchy.

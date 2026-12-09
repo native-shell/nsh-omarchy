@@ -4,7 +4,7 @@ import Page from '../layouts/Page.astro';
 import CopyButton from '../components/CopyButton';
 import { readmeCode, readmeFamilies } from '../lib/readme';
 const asset = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
-const repo = 'https://github.com/huacnlee/nsh-omarchy';
+const repo = 'https://github.com/native-shell/nsh-omarchy';
 const rustApp = readmeCode('rust');
 const tsxApp = readmeCode('tsx');
 const install = 'nsh add nsh-omarchy';
