@@ -2,8 +2,8 @@ name: Website
 
 # Builds the website with the live TSX gallery and deploys pushes to main to
 # GitHub Pages (https://native-shell.github.io/nsh-omarchy/). The gallery is
-# published with the stable `nsh` release at NSH_VERSION
-# (website/scripts/install-nsh.sh).
+# published with the stable `nsh` release at NSH_VERSION via
+# `native-shell/setup-nsh@v1`.
 
 on:
   push:
@@ -60,7 +60,10 @@ jobs:
           key: website-${{ runner.os }}-nsh-${{ env.NSH_VERSION }}-${{ hashFiles('Cargo.toml', 'src/**') }}
           restore-keys: website-${{ runner.os }}-nsh-${{ env.NSH_VERSION }}-
       - name: Install nsh
-        run: bash scripts/install-nsh.sh
+        uses: native-shell/setup-nsh@v1
+        with:
+          version: ${{ env.NSH_VERSION }}
+          components: web
       - name: Publish the gallery for the web
         run: bun run gallery
       - run: bun install --frozen-lockfile
