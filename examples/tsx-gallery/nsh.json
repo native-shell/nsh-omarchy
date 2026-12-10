@@ -2,11 +2,9 @@
   "name": "Omarchy TSX Gallery",
   "id": "dev.omarchy.nsh.tsx-gallery",
   "theme": "../../themes/omarchy.json",
-  "modules": [
-    {
-      "path": "../.."
-    }
-  ],
+  "dependencies": {
+    "nsh-omarchy": { "path": "../.." }
+  },
   "web": {
     "host": "./host.js"
   }
