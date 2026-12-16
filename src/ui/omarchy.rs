@@ -73,7 +73,8 @@ fn next_id() -> u64 {
 
 /// Calls `listener` with the theme after each change of it: an applied
 /// palette, or the system theme changing while followed. Returns what stops
-/// listening; a listener added in a component stops with it.
+/// listening, when called or dropped: a component keeps it until it goes
+/// with `cleanup(move || drop(stop))`.
 pub fn on_theme_change(listener: impl Fn(&Theme) + 'static) -> Stop {
     let id = next_id();
     RUST_LISTENERS.with_borrow_mut(|l| l.push((id, Rc::new(listener))));

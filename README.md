@@ -34,7 +34,7 @@ and TSX.
 
 ## In a Rust app
 
-`nsh add nsh-omarchy` adds the crate to the app's `[dependencies]` (or add `nsh-omarchy = "0.4"` yourself). Call
+`nsh add nsh-omarchy` adds the crate to the app's `[dependencies]` (or add `nsh-omarchy = "0.5"` yourself). Call
 `init()` once in the root component, then build screens from the constructors. A constructor takes the component's
 required content; everything else is an optional builder with a default. This example is `tests/readme.rs`:
 
@@ -80,7 +80,7 @@ pub fn App() -> impl IntoElement {
   Read color tokens in a closure (`.bg(move || tokens::surface())`) so they follow a theme change.
 - **Themes**: `Theme::tokyo_night().apply()` or `Theme::flexoki_light().apply()` pins a palette;
   `follow_system()` goes back to following the system; `active_theme()` is the palette in use, and
-  `on_theme_change(|theme| ..)` hears every change.
+  `on_theme_change(|theme| ..)` hears every change until its returned `Stop` is called or dropped.
 
 ## In a TSX app
 

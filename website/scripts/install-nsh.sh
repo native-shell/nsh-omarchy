@@ -3,9 +3,9 @@
 # published with `nsh package --target web`). Prints the directory that holds
 # `nsh`; in GitHub Actions it is also added to PATH.
 #
-#   NSH_VERSION  the release tag (default below: v0.9.0; website.yml sets it too)
+#   NSH_VERSION  the release tag (default below: v0.10.0; website.yml sets it too)
 set -euo pipefail
-export NSH_VERSION="${NSH_VERSION:-v0.9.0}"
+export NSH_VERSION="${NSH_VERSION:-v0.10.0}"
 curl -fsSL "https://github.com/longbridge/nsh/releases/download/$NSH_VERSION/install.sh" | sh
 bin="$HOME/.nsh/bin"
 "$bin/nsh" --version >&2

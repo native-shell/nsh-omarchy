@@ -20,7 +20,9 @@ use nsh_testing::Headless;
 fn Themes() -> impl IntoElement {
     om::init();
     let heard = signal(String::new());
-    let _stop = om::on_theme_change(move |theme| heard.set(theme.name().to_owned()));
+    // Dropping the `Stop` stops listening: keep it until the component goes.
+    let stop = om::on_theme_change(move |theme| heard.set(theme.name().to_owned()));
+    cleanup(move || drop(stop));
     view()
         .child(text(move || om::active_theme().name().to_owned()))
         .child(text(move || format!("mode {:?}", om::active_theme().mode())))
