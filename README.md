@@ -80,7 +80,7 @@ pub fn App() -> impl IntoElement {
   Read color tokens in a closure (`.bg(move || tokens::surface())`) so they follow a theme change.
 - **Themes**: `Theme::tokyo_night().apply()` or `Theme::flexoki_light().apply()` pins a palette;
   `follow_system()` goes back to following the system; `active_theme()` is the palette in use, and
-  `on_theme_change(|theme| ..)` hears every change.
+  `on_theme_change(|theme| ..)` hears every change until its returned `Stop` is called or dropped.
 
 ## In a TSX app
 
