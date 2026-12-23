@@ -66,6 +66,10 @@ pub struct InputProps {
     /// Takes the keyboard focus when it appears.
     #[prop(default)]
     pub auto_focus: Prop<bool>,
+    /// The system corrects what is typed (default true). `false` for names,
+    /// addresses, code and search text.
+    #[prop(default = true)]
+    pub auto_correct: Prop<bool>,
     /// What screen readers call the field (default: the label of the
     /// `Field` around it).
     pub accessibility_label: Prop<Option<SharedString>>,
@@ -111,6 +115,7 @@ pub fn Input(props: InputProps, cx: Scope<InputEvent>) -> impl IntoElement {
         .disabled(move || props.disabled.get())
         .readonly(move || props.readonly.get())
         .auto_focus(move || props.auto_focus.get())
+        .auto_correct(move || props.auto_correct.get())
         .optional_label(move || label())
         .on_change(move |text: &str| {
             value.request(SharedString::from(text.to_owned()));
