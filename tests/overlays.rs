@@ -3,7 +3,9 @@
 
 use std::time::{Duration, SystemTime};
 
+use nsh_core::desktop::{DesktopCommand, WindowEvent};
 use nsh_core::prelude::*;
+use nsh_core::{Command, EventKind, EventPayload};
 use nsh_engine::{Clock, EngineConfig, Environment, Idiom, Os, Points, Root, Size};
 use nsh_omarchy::{self as om, tokens};
 use nsh_testing::{DialogAnswer, Headless};
@@ -301,6 +303,61 @@ fn a_sheet_closes_by_its_button_escape_and_footer() -> Result<(), String> {
     app.wait_for("text:3 items")?;
     app.press("label:Close history")?;
     app.wait_for_gone("text:3 items", GONE)?;
+    Ok(())
+}
+
+/// The platform reports the area of the main window's hidden title bar: 36pt
+/// tall, with window buttons `left` and `right` points wide at its ends.
+fn report_title_bar(app: &mut Headless, left: f32, right: f32) -> Result<(), String> {
+    let window = app
+        .screen()
+        .commands()
+        .iter()
+        .find_map(|(id, command)| match command {
+            Command::Desktop(c) if matches!(**c, DesktopCommand::OpenWindow(_)) => Some(*id),
+            _ => None,
+        })
+        .ok_or("no window opened")?;
+    let area = Edges {
+        top: Points(36.0),
+        left: Points(left),
+        right: Points(right),
+        bottom: Points::ZERO,
+    };
+    app.engine().control().dispatch_event(
+        window,
+        EventKind::Window,
+        EventPayload::Window(Box::new(WindowEvent::TitleBar(area))),
+    );
+    app.run_for(Duration::from_millis(300))
+}
+
+#[test]
+fn a_sheet_keeps_its_header_clear_of_the_window_buttons() -> Result<(), String> {
+    let mut app = start_manual(nsh_testing::windowed_root::<SheetApp>());
+    app.wait_for("label:Open settings")?;
+    app.press("label:Open settings")?;
+    app.wait_for("text:Refresh rate")?;
+    // The top of its close button and the bottom of its footer button.
+    let edges = |app: &Headless| {
+        let bounds = |selector: &str| app.screen().layout(selector).unwrap().unwrap().bounds;
+        let done = bounds("label:Done");
+        (bounds("label:Close").origin.y.0, done.origin.y.0 + done.size.height.0)
+    };
+
+    // No window buttons in the bar (Omarchy): from the window's top edge.
+    report_title_bar(&mut app, 0.0, 0.0)?;
+    let (top, bottom) = edges(&app);
+    assert!(top < 36.0, "{top}");
+
+    // Linux and Windows: the buttons are over its corner. It starts below
+    // them, its footer still in the window.
+    report_title_bar(&mut app, 0.0, 138.0)?;
+    assert_eq!(edges(&app), (top + 36.0, bottom));
+
+    // macOS: the traffic lights are at the other end.
+    report_title_bar(&mut app, 78.0, 0.0)?;
+    assert_eq!(edges(&app), (top, bottom));
     Ok(())
 }
 
