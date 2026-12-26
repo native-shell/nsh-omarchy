@@ -4,7 +4,8 @@
 //! (at once under reduced motion), the backdrop press and Escape. This
 //! module adds the panel's look (surface, a 1px border on its inner edge,
 //! square), a header with the title and a close button, outline footer
-//! actions, the first focus and the focus return.
+//! actions, the first focus and the focus return. Where the window's hidden
+//! title bar has window buttons in the sheet's corner, its header is below them.
 //!
 //! ```ignore
 //! let open = signal(false);
@@ -17,6 +18,7 @@
 use std::rc::Rc;
 
 use nsh_base::SheetEvent;
+use nsh_core::element::desktop::title_bar;
 use nsh_core::prelude::*;
 
 use super::dialog::{
@@ -137,6 +139,21 @@ impl Sheet {
     }
 }
 
+/// The room a sheet at `side` leaves at the window's top: the height of the
+/// window's hidden title bar where a top corner the sheet reaches has window
+/// buttons (the right one on Linux and Windows, the left one on macOS), which
+/// would cover its header; else zero.
+fn window_buttons_room(side: Placement) -> Points {
+    let bar = title_bar();
+    let covered = match side {
+        Placement::Right => bar.right > Points::ZERO,
+        Placement::Left => bar.left > Points::ZERO,
+        Placement::Top => bar.left > Points::ZERO || bar.right > Points::ZERO,
+        Placement::Bottom => false,
+    };
+    if covered { bar.top } else { Points::ZERO }
+}
+
 impl IntoElement for Sheet {
     fn into_element(self) -> AnyElement {
         let Sheet {
@@ -253,11 +270,14 @@ impl IntoElement for Sheet {
                     .rounded(px(tokens::RADIUS));
                 match side {
                     Placement::Left => s
+                        .top(move || Length::from(window_buttons_room(side)))
                         .w(px(size))
                         .max_w(relative(1.0))
                         .border_r(px(tokens::BORDER)),
                     Placement::Top => s
-                        .h(px(size))
+                        // Across the top its surface goes behind the buttons.
+                        .pt(move || px(tokens::SPACE_4) + window_buttons_room(side))
+                        .h(move || px(size) + window_buttons_room(side))
                         .max_h(relative(1.0))
                         .border_b(px(tokens::BORDER)),
                     Placement::Bottom => s
@@ -265,6 +285,7 @@ impl IntoElement for Sheet {
                         .max_h(relative(1.0))
                         .border_t(px(tokens::BORDER)),
                     Placement::Right => s
+                        .top(move || Length::from(window_buttons_room(side)))
                         .w(px(size))
                         .max_w(relative(1.0))
                         .border_l(px(tokens::BORDER)),
