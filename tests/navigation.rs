@@ -113,7 +113,10 @@ fn tabs_without_a_value_keep_their_own() -> Result<(), String> {
 #[component]
 fn SidebarHarness() -> impl IntoElement {
     let current = signal(SharedString::from("inbox"));
+    // A sidebar fills the height it is given; its list has none without one.
     view()
+        .flex_row()
+        .h(px(480.0))
         .child(
             om::sidebar()
                 .value(move || current.get())
